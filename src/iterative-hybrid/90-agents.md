@@ -6,7 +6,7 @@ The generated `AGENTS.md` is the single source of agent rules. It contains, conc
 2. **Read order** at the start of a session: `docs/PROJECT_BRIEF.md` → `docs/CONVENTIONS.md` → `docs/plans/README.md` → the last lines of `docs/plans/HISTORY.md` → the plan being worked on, its feature and milestone.
 3. The working agreement (see *Working agreement*) and authorization boundaries, including any repository delegation.
 4. How planning works: the hierarchy, IDs, the rules, just-in-time authoring, with a pointer to `docs/plans/README.md` for the formats.
-5. Working a plan, hold and resume, and the history rule.
+5. Working a plan, hold and resume, and the history rule; options before a choice, the walkthrough at wrap-up and the toolbox update, with a pointer to `docs/TOOLBOX.md`.
 6. Verification levels and evidence, with a pointer to the commands in `docs/CONVENTIONS.md`.
 7. When to propose convention, brief and skill changes, and that nothing is added without the user's approval.
 8. That project status lives in the user's tracker, not in the repository.

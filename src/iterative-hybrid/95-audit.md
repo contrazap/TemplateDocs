@@ -7,7 +7,7 @@ Before reporting the workspace ready, check:
 - Only the files listed in *Workspace structure* were created; no status, roadmap, session or empty documents.
 - Nothing refers to the template or its repository.
 - `AGENTS.md` is concise, its read order uses real paths, and client entry files point to it.
-- `docs/plans/README.md` carries the hierarchy, IDs, rules and formats; `HISTORY.md` has its header and no events.
+- `docs/plans/README.md` carries the hierarchy, IDs, rules and formats, including the options and walkthrough sections; `HISTORY.md` has its header and no events; `TOOLBOX.md` has its header and entry format and no entries (or is absent, with the switch-off recorded in `CONVENTIONS.md`).
 - Commands in `CONVENTIONS.md` were actually run here; anything unverified is labelled.
 - Links resolve; tables and code fences are valid.
 

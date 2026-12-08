@@ -4,7 +4,7 @@
 
 A self-contained template for project workspaces that are **human-first with agent acceleration**: the user directs, and agents research, analyze and implement where they are strong, while the user does by hand what they do better (taste, feel, level design, art direction) or wants to own. The direction is known in general but not in detail; it evolves as the project is built, played or used. Plans are written just in time, one handover-sized chunk at a time, and completed plans are kept as a frozen record of what was built and fixed.
 
-Project status, priorities and backlog live in the user's own tracker (for example Trello or Notion). The workspace holds what agents need to work without deviating: the project brief, the conventions, the plans and an append-only history of the order in which the work happened.
+Project status, priorities and backlog live in the user's own tracker (for example Trello or Notion). The workspace holds what agents need to work without deviating: the project brief, the conventions, the plans and an append-only history of the order in which the work happened. So the user stays in the decisions and learns from work agents implement, plans record the options weighed before each choice and end with a walkthrough of what was built, and a toolbox lists every feature the project uses with links to its official documentation.
 
 Other templates in the family: `AUTONOMOUS_AGENTIC_WORKSPACE_TEMPLATE.md` (agents build end to end against an approved roadmap), `MANUAL_IMPLEMENTATION_WORKSPACE_TEMPLATE.md` (the user implements; the agent coaches), `AGENTIC_LEARNING_WORKSPACE_TEMPLATE.md` (the agent implements step by step while the user builds along and learns) and `PRACTICE_TRACK_WORKSPACE_TEMPLATE.md` (the user implements fully guided, self-contained plans for exposure and practice, planned arc by arc).
 
@@ -23,6 +23,7 @@ The example invocation does not need to be stored in generated documentation.
 - **The user directs.** The user owns priorities, status and the backlog (in their own tracker), taste calls (look, feel, level layout, UX, naming of player- or user-facing things) and changes to the project brief.
 - **Who implements is chosen per plan.** When a plan is handed over, the user names the implementer: an agent, the user, or a split by task. Agents implement only plans handed to them and stay inside their scope. When the user implements, the agent reviews on request and does not edit the user's work unless asked.
 - **Agents plan on request.** Milestone, feature, implementation, bug-fix and enhancement plans are drafted with the user and approved before work starts (see *Planning*).
+- **The user sees the options and the result.** Before a choice with more than one reasonable approach, the agent lays out the options and the user picks; after each plan, a walkthrough shows what was built and the toolbox records the features used (see *Options, walkthroughs and the toolbox*).
 - **Agents suggest; the user decides.** Agents propose changes to the brief and the conventions, and candidate skills, at the end of a plan or when they notice the need. Nothing is added to those files without the user's approval.
 - **Authorization.** Irreversible, destructive, costly or externally visible actions (publishing, pushing, accounts, purchases, paid API use beyond an agreed budget, deleting work, system-wide changes) need explicit authorization for that action. Git, tool installs and external communication are user-managed unless delegated; a delegation and its boundaries are recorded in `docs/CONVENTIONS.md`.
 - **Preserve work.** Do not reset, clean, move or overwrite unrelated material. Completed plans are never edited (see *Planning*).
@@ -34,7 +35,7 @@ The example invocation does not need to be stored in generated documentation.
 1. Inspect what exists: instructions, documentation, code, assets and repository state. For an existing project, identify its layout, stack and the patterns its code already follows before proposing anything.
 2. Take the project description from the user. Keep confirmed requirements, assumptions, proposals and open questions distinct. Ask only questions that materially affect the brief or the conventions; do not invent a product, features or preferences.
 3. Verify what the agent can verify itself: installed tools and versions, the build, the filesystem. Record only commands that were actually run.
-4. Generate the minimum set (see *Workspace structure*): `AGENTS.md`, a client entry file for each agent client the user uses (for Claude Code, `CLAUDE.md` containing `@AGENTS.md`), `docs/PROJECT_BRIEF.md`, `docs/CONVENTIONS.md`, `docs/plans/README.md`, `docs/plans/HISTORY.md` (header only) and `.claude/skills/README.md`.
+4. Generate the minimum set (see *Workspace structure*): `AGENTS.md`, a client entry file for each agent client the user uses (for Claude Code, `CLAUDE.md` containing `@AGENTS.md`), `docs/PROJECT_BRIEF.md`, `docs/CONVENTIONS.md`, `docs/TOOLBOX.md` (header and entry format only, unless the user switched it off), `docs/plans/README.md`, `docs/plans/HISTORY.md` (header only) and `.claude/skills/README.md`.
 5. For an existing project, write the patterns observed in the code into `docs/CONVENTIONS.md`, each marked *observed*, and ask the user to confirm or correct them. Keep the project's existing README; it gets no status or plan content.
 6. Do not write plans during bootstrap. Offer to draft the first milestone, starting from the brief's riskiest open questions.
 7. Finish with the audit (see *Final audit and handoff*).
@@ -50,6 +51,7 @@ Scaffolding produces documentation only. Do not create product files, install de
   docs/
     PROJECT_BRIEF.md                 North star, pillars, constraints, non-goals, open questions
     CONVENTIONS.md                   Patterns and rules agents must follow; grows as patterns settle
+    TOOLBOX.md                       Every feature the project uses: what, use it when, built in, nearby, docs
     plans/
       README.md                      Plan hierarchy, IDs, types, rules and formats
       HISTORY.md                     Append-only: start / hold / resume / done, in real order
@@ -76,12 +78,13 @@ Preserve an existing project's layout; place `docs/` and `.claude/` beside it an
 | Client entry files | A pointer to `AGENTS.md`; client-only notes | A copy of `AGENTS.md` |
 | `PROJECT_BRIEF.md` | What the project is trying to achieve and why | Status, plans, implementation detail |
 | `CONVENTIONS.md` | Rules and patterns agents must follow, verified commands | Status, history, tutorials, long procedures (those become skills) |
+| `TOOLBOX.md` | The features the project uses, where it uses them, and official docs | Rules (those go in `CONVENTIONS.md`), project-specific procedures |
 | `plans/README.md` | Plan hierarchy, IDs, types, rules, formats | Plan content |
 | `plans/HISTORY.md` | The order in which work started, paused, resumed and finished | Status commentary, reasoning (that stays in the plans) |
-| Plans | What was planned, how it was verified, what was delivered | Live status (the user's tracker owns it) |
+| Plans | What was planned, the options and the choice, how it was verified, what was delivered and a walkthrough of it | Live status (the user's tracker owns it) |
 | `.claude/skills/` | Reusable procedures for this project | Rules (those go in `CONVENTIONS.md`) |
 
-Each fact has one home; other documents link to it. Do not generate empty or speculative documents. Soft size budgets: `AGENTS.md` ~8 KB, `PROJECT_BRIEF.md` ~10 KB, `CONVENTIONS.md` ~15 KB (move procedures to skills before splitting), each plan ~15 KB (split before it grows past that).
+Each fact has one home; other documents link to it. Do not generate empty or speculative documents. Soft size budgets: `AGENTS.md` ~8 KB, `PROJECT_BRIEF.md` ~10 KB, `CONVENTIONS.md` ~15 KB (move procedures to skills before splitting), `TOOLBOX.md` ~40 KB (then split by topic into `docs/toolbox/<topic>.md` with an index), each plan ~15 KB (split before it grows past that).
 
 ## Project brief and conventions
 
@@ -174,6 +177,12 @@ A small feature may need only one implementation plan, but it still gets a `FEAT
 🧭 Design — [key choices, data shapes, interfaces; link the brief or conventions instead of repeating them]
 📦 Scope — ✔ in · ✖ out
 
+## Options
+- **A — [approach]** — [how it works] · ➕ [strengths] · ➖ [costs, limits] · fits: [pillars or constraints it serves or strains]
+- **B — [approach]** — …
+- Recommended: [A or B, and why for this project]
+- **Chosen:** [option] — [the user's reason, in a line]
+
 ## Implementation plans
 - I01 — [title] — [one line]
 - I02 — [title] — [one line; planned later]
@@ -200,7 +209,17 @@ Kind: build | spike · Implementer: agent | user | split · Depends: [IDs or —
 
 ## Outcome
 [Filled at the end: what changed (files, commits), evidence (see *Verification and evidence*), deviations from the plan and why, findings, follow-ups for the user's tracker, proposed convention, brief or skill changes.]
+
+## Walkthrough
+[Filled at the end, for the user to read:]
+- **What it does now:** [the behavior, in a few lines, from the user's side]
+- **How it fits together:** [the flow at runtime: what calls what, where the data lives, in order]
+- **Where to look:** `path/File` — [the class, function or asset and its role] · …
+- **Features used:** [Feature](../../../TOOLBOX.md#feature) — [why it was the right tool here] · …
+- **Try it:** [one or two things to change or observe that show how it works]
 ```
+
+When an implementation, bug-fix or enhancement plan makes a choice of its own that its feature did not settle, it carries an `## Options` section in the same shape above its tasks. A feature or plan with only one reasonable approach says so in one line instead of inventing alternatives.
 
 **Bug-fix plan (`B01-<slug>.md`)**
 
@@ -217,7 +236,7 @@ Fixes: M01/F02/I02 · Found: YYYY-MM-DD · Implementer: agent | user | split
 - [ ] T2 — Regression check: [the repro no longer reproduces; the original plan's checks still pass]
 
 ## Outcome
-[As in an implementation plan.]
+[As in an implementation plan. The walkthrough is short: why the bug happened, where the fix is, and the feature or pitfall behind it, linked to the toolbox.]
 ```
 
 **Enhancement plan (`E01-<slug>.md`)**
@@ -233,21 +252,43 @@ Enhances: M01/F02/I01 · Implementer: agent | user | split
 - [ ] T1 — [title] · files: [paths] · verify: [command or check] → [expected]
 
 ## Outcome
-[As in an implementation plan.]
+[As in an implementation plan, walkthrough included.]
 ```
 
-Markers: `🎯` goal or outcome, `🧭` design, `📦` scope, `📚` context, `✅` done when, `🐞` problem, `🔁` repro, `🔍` cause, `💡` why, `🔧` change; tasks `[ ]` open, `[x]` done, `[~]` dropped with a reason on the line.
+Markers: `🎯` goal or outcome, `🧭` design, `📦` scope, `📚` context, `✅` done when, `🐞` problem, `🔁` repro, `🔍` cause, `💡` why, `🔧` change; options `➕` strengths, `➖` costs; tasks `[ ]` open, `[x]` done, `[~]` dropped with a reason on the line.
 
 ## Working a plan
 
-1. **Plan.** The agent reads `PROJECT_BRIEF.md`, `CONVENTIONS.md`, the parent milestone and feature, related completed plans and the code involved; asks what it needs; drafts the plan. The user refines and approves it.
+1. **Plan.** The agent reads `PROJECT_BRIEF.md`, `CONVENTIONS.md`, the parent milestone and feature, related completed plans and the code involved, and asks what it needs. Where the work can be done more than one reasonable way, it presents the options first (see *Options, walkthroughs and the toolbox*) and the user chooses. It then drafts the plan; the user refines and approves it.
 2. **Hand over.** The user names the implementer in the plan header. An agent starts in a fresh session when the planning conversation was long; the plan must carry everything the work needs.
 3. **Start.** Append a `start` line to `HISTORY.md`.
 4. **Implement.** Follow the tasks in order, verify each one, tick it, and keep notes for the outcome. Stop and ask the user when: the plan is ambiguous or contradicts the brief or conventions; the work needs a taste call; scope would change; it needs credentials, an account, spend or a destructive action; or the same check has failed three times.
 5. **Review.** The user reviews, plays or uses the result. Fixes found now are new tasks in the same plan.
-6. **Wrap up.** Fill the outcome; append a `done` line to `HISTORY.md`; propose any convention, brief or skill changes and apply the ones the user approves. When the last plan of a feature or milestone is done, fill its outcome and append its `done` line too.
+6. **Wrap up.** Fill the outcome and the walkthrough; add or update the toolbox entries for the features the plan used; append a `done` line to `HISTORY.md`; propose any convention, brief or skill changes and apply the ones the user approves. When the last plan of a feature or milestone is done, fill its outcome and append its `done` line too.
 
 **Hold and resume.** To switch to other work, note in the plan where it stopped (an unticked task with a short note), append a `hold` line with the reason, and start the other work. To resume, append `resume` and continue from the first unticked task after rereading the plan and anything changed since the hold.
+
+## Options, walkthroughs and the toolbox
+
+Three habits keep the user in the decisions and let them learn from work an agent implemented. They apply whoever implements; the user can switch off walkthroughs and the toolbox at bootstrap or later, recorded in `docs/CONVENTIONS.md`.
+
+**Options before a choice.** When a feature, or a plan inside one, can be built more than one reasonable way, the agent presents two or three options before drafting: how each works, its strengths and costs, and how it fits the brief's pillars and constraints. It recommends one. The user chooses, and the plan's `## Options` section records the options, the recommendation and the choice with its reason, so the record shows the road not taken. Options come from the stack's standard practice and its documentation, not invented alternatives; when there is only one sensible approach, say so in one line.
+
+**A walkthrough at the end of each plan.** Written for the user to read against the code: what the work does now, how it fits together at runtime, where to look (files, classes, functions, assets), the features used and why each was the right tool here, and one or two things to try. It links toolbox entries instead of explaining a feature twice. It is part of the plan and frozen with it.
+
+**The toolbox (`docs/TOOLBOX.md`).** One entry per engine, library or language feature the project uses, grouped by topic. It is the place to look a feature up later, and to remember that it exists when a new problem fits it.
+
+```markdown
+## [Feature]
+
+**What:** [what it is and how it works, in two or three lines]
+**Use it when:** [the situations it fits; when not to]
+**Built in:** [plan IDs and paths where this project uses it]
+**Nearby:** [related features and alternatives, each with a few words]
+**Docs:** [official documentation link(s), checked when written]
+```
+
+At each plan's wrap-up the agent adds entries for features met for the first time and appends the plan to **Built in** on the entries it used again. Docs links point to official documentation and are opened when written; a link that cannot be checked is marked *unchecked*. The toolbox is a living record, not a rule set: entries need no approval, and they are corrected in place. The entry format matches the practice track template's toolbox, so a user who keeps both can merge or cross-reference them.
 
 ## History
 
@@ -329,7 +370,7 @@ The generated `AGENTS.md` is the single source of agent rules. It contains, conc
 2. **Read order** at the start of a session: `docs/PROJECT_BRIEF.md` → `docs/CONVENTIONS.md` → `docs/plans/README.md` → the last lines of `docs/plans/HISTORY.md` → the plan being worked on, its feature and milestone.
 3. The working agreement (see *Working agreement*) and authorization boundaries, including any repository delegation.
 4. How planning works: the hierarchy, IDs, the rules, just-in-time authoring, with a pointer to `docs/plans/README.md` for the formats.
-5. Working a plan, hold and resume, and the history rule.
+5. Working a plan, hold and resume, and the history rule; options before a choice, the walkthrough at wrap-up and the toolbox update, with a pointer to `docs/TOOLBOX.md`.
 6. Verification levels and evidence, with a pointer to the commands in `docs/CONVENTIONS.md`.
 7. When to propose convention, brief and skill changes, and that nothing is added without the user's approval.
 8. That project status lives in the user's tracker, not in the repository.
@@ -347,7 +388,7 @@ Before reporting the workspace ready, check:
 - Only the files listed in *Workspace structure* were created; no status, roadmap, session or empty documents.
 - Nothing refers to the template or its repository.
 - `AGENTS.md` is concise, its read order uses real paths, and client entry files point to it.
-- `docs/plans/README.md` carries the hierarchy, IDs, rules and formats; `HISTORY.md` has its header and no events.
+- `docs/plans/README.md` carries the hierarchy, IDs, rules and formats, including the options and walkthrough sections; `HISTORY.md` has its header and no events; `TOOLBOX.md` has its header and entry format and no entries (or is absent, with the switch-off recorded in `CONVENTIONS.md`).
 - Commands in `CONVENTIONS.md` were actually run here; anything unverified is labelled.
 - Links resolve; tables and code fences are valid.
 
