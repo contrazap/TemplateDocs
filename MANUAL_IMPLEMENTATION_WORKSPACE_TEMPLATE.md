@@ -221,7 +221,7 @@ Plan states (the fourth state is described under *States*):
 | Done | The user reports completion; review or required evidence remains |
 | Verified | Review passed and applicable observable acceptance has evidence |
 
-- `ROADMAP.md` owns the roadmap, plan states and the resume pointer. `MEMORY.md` owns decisions, conventions, the skill ledger, references and history; history entries are labeled `YYYY-MM-DD-NN` (workspace-wide sequence).
+- `ROADMAP.md` owns the roadmap, plan states and the resume pointer. `MEMORY.md` owns decisions, conventions, the skill ledger, references and history; history entries are labeled `YYYY-MM-DD-NN` (workspace-wide sequence) and listed newest first.
 - After meaningful work: update `ROADMAP.md` (states, resume pointer) and `MEMORY.md` (history entry, decisions, learning or skill updates); keep them consistent. No session files.
 - On the user's "compact": condense history (recent detailed → older one-liners); never silently remove decisions, evidence labels or learning and skill records. Correct errors by annotation, not silent rewriting.
 

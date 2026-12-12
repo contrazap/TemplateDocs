@@ -63,7 +63,7 @@ Scaffolding produces documentation only. Do not create product files, install de
 
 - **Calibration** (bootstrap step 4) records in the `AGENTS.md` user profile what the user already knows, so explanations stay short there (steps stay complete regardless), and what is new, so it is explained at first use. It also records the time budget: sessions per week, their usual length and the days they fall on.
 - **Coverage map** (see *Arcs, coverage and time*): list the track's topic clusters, mark the ones the user practised before this workspace, tag each `core` or `later` by its value to the user's goal, and list the out-of-scope topics once with where the user learns them instead. Size the core to the time budget and state the period it is expected to take.
-- **Roadmap:** the time section, the first arc with its plans as one-line outcomes, the later core arcs as one-line themes, and the coverage map. Only the first plan is written in detail.
+- **Roadmap:** the Direction (targets and core filter), the time section, the first arc with its plans as one-line outcomes, the later core arcs as one-line themes, and the coverage map. Only the first plan is written in detail.
 - Verification (bootstrap step 5) exists so plans carry only user actions: check the installed tools and versions and the starter or template content the first plan uses, and note what the later arcs will need that is not yet checked.
 - Handoff: report the entry point, the current plan, the next action and the core's time estimate.
 
@@ -139,13 +139,13 @@ Plan-format rules for every plan (*Plan format* gives the full format):
 
 ## Arcs, coverage and time
 
-**Coverage map.** A table in `ROADMAP.md` with one row per topic cluster (a group of related features, not a project): cluster · what it includes · scope (`core` or `later`) · arc · status (`—`, `planned`, or `covered` with links to the plans that covered it). Clusters the user practised before the workspace are listed with the status `before`, so arcs spend their time on what is new. Out-of-scope topics are listed once below the table with where the user learns them instead. A new interest becomes a new row; the agent proposes its scope and the user decides.
+**Coverage map.** A section in `ROADMAP.md` with one row per topic cluster (a group of related features, not a project). Core clusters form one table: cluster · what it includes · targets (the Direction keys whose first version needs it, or `all`) · arc · status (`—`, `planned`, or `covered` with links to the plans that covered it). Later clusters form a second table: cluster · what it includes · why later, so an arc review can see what promoting one would buy. What the user practised before the workspace is listed once above the tables, so arcs spend their time on what is new. Out-of-scope topics are listed once below the tables with where the user learns them instead. A new interest becomes a new row; the agent proposes its scope and the user decides.
 
-**Core and value.** A cluster is `core` when most projects of the kind the user wants to build need it, or when the user's stated target needs it; everything else is `later`. The core is sized so that its estimate fits a period the user agrees is worth spending, stated in the roadmap. Growing the core needs the user's agreement at an arc review.
+**Direction and core filter.** `ROADMAP.md` has a Direction section after the resume block: two to four targets the practice prepares for (kinds of project the user wants to build or lead), each with a short key and what its first shippable version or playable prototype needs, and the core filter. When the user names no targets, the agent proposes them from the user's goals and records the choice as a decision. A cluster is `core` when a target's first version needs it or every project of the kind needs it (an 80/20 cut); everything else is `later`. The core is sized so that its estimate fits a period the user agrees is worth spending, stated in the roadmap. Growing the core needs the user's agreement at an arc review.
 
 **Arcs.** The core is covered in arcs of about four or five plans with a common theme, ordered by the user's goal: what the target needs soonest, and what later arcs build on. Each plan introduces one cluster (two at most) and uses earlier ones again with complete steps. Only the current plan is written; the current arc's other plans are one-line outcomes, and later arcs stay one-line themes until they start. Where the track has a distributable build (a packaged game, a deployed app), the arc's last plan or its review produces one.
 
-**Arc review** at the end of every arc, short and with the user: update the coverage map; compare the hours spent with the estimates and re-estimate the remaining core; record new interests as rows; confirm, reorder or drop the next arc; then write its first plan. The user can end the core early at any arc review.
+**Arc review** at the end of every arc, short and with the user: run the arc's combined result once (play its build, or run the app end to end with every layer the arc built); update the coverage map; compare the hours spent with the estimates and re-estimate the remaining core; record new interests as rows; confirm, reorder or drop the next arc; then write its first plan. The user can end the core early at any arc review.
 
 **Session-sized tasks.** Each task fits one of the user's usual sessions and ends at a natural stopping point with something visible, runnable or testable. A plan is a handful of tasks, and its estimate is stated in sessions.
 
@@ -235,7 +235,7 @@ Plan states (the fourth state is described under *States*):
 | Done | The user reports every task complete; the plan-end review remains |
 | Verified | Review passed and applicable observable acceptance has evidence |
 
-- `ROADMAP.md` owns the roadmap, plan states and the resume pointer. `MEMORY.md` owns decisions, conventions, the time log, references and history; history entries are labeled `YYYY-MM-DD-NN` (workspace-wide sequence).
+- `ROADMAP.md` owns the roadmap, plan states and the resume pointer. `MEMORY.md` owns decisions, conventions, the time log, references and history; history entries are labeled `YYYY-MM-DD-NN` (workspace-wide sequence) and listed newest first.
 - After meaningful work: update `ROADMAP.md` (states, resume pointer) and `MEMORY.md` (history entry, decisions, learning or skill updates); keep them consistent. No session files.
 - On the user's "compact": condense history (recent detailed → older one-liners); never silently remove decisions, evidence labels or learning and skill records. Correct errors by annotation, not silent rewriting.
 
@@ -315,7 +315,7 @@ The generated `AGENTS.md` also includes:
 1. How authorized implementation requests change the working agreement.
 2. The plan scope rule, with the track's out-of-scope topics and where the user learns them.
 3. Step detail: complete steps every time, the trivial-action exception, no reliance on earlier plans.
-4. Arcs, coverage and time: the coverage map, the arc review, session-sized tasks, the time section and the time log.
+4. Arcs, coverage and time: the coverage map with its targets column and the core filter, the arc review with its end-to-end run, session-sized tasks, the time section and the time log.
 5. The review protocol, evidence categories and the review reply format, plus the bookkeeping done when the user reports a task (steps marked ✅ at the start of their lines, ✅ appended to the task heading, the header grid and `next →` updated) and at Verified (time log, roadmap, coverage map, toolbox, history).
 6. The plan markers legend: states Planned → Pending → In progress → Done → Verified; `🎯 🆕 ⏱️ 💡 ✅ ⬜ 📤 🔧`; `**Done when:**` checkpoints; `Try it:` experiments.
 
@@ -345,7 +345,7 @@ Finish with links to the workspace entry point, roadmap and current plan; state 
 - Plans follow the format: target, new and also-used line, estimate, tasks with session estimates, send line, agent notes below the divider; plans contain only user actions.
 - Every step is complete, no step relies on an earlier plan, and only trivial actions are brief.
 - Each concept the current plan introduces has a toolbox entry with Use it when, Built in, Nearby and Docs; its tips carry the Use it when and Nearby bullets.
-- The roadmap has the time section (budget, realistic share, per-arc estimates and hours spent, core total with cumulative weeks) and a coverage map consistent with the arcs; out-of-scope topics are listed with where the user learns them.
+- The roadmap has the time section (budget, realistic share, per-arc estimates and hours spent, core total with cumulative weeks) and a coverage map consistent with the arcs and the Direction (every core row names targets or `all` and passes the core filter; every later row says why); out-of-scope topics are listed with where the user learns them.
 - No skill ledger or support levels appear in the workspace.
 
 ## Optional add-ons
