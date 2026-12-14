@@ -72,6 +72,8 @@ Adjust `external_directory` to the engine and tool paths the project's workers m
 
 `.agents/` is git-ignored. The orchestrator copies the evidence that matters into the plan's build log. Use `-NotesFile` both for findings from a failed attempt and for context the card leaves out that the worker would otherwise have to discover (a mesh's origin, which actors a script may touch).
 
+**Splitting one task.** When a card mixes judgement work with bulk work (for example a UI feature and its tests), the orchestrator does its part first, commits it, and dispatches the same task ID with a notes file that names only the worker's part, the files it may touch, the files it must not, and the check to run. The worker's diff then holds only its part, and the card stays one task in the plan. Verified in ProjectUndead (M01/F01/I01 T14: the orchestrator wrote the code, the worker the functional tests; first attempt, 1.8 minutes).
+
 ## 4. Report format
 
 ```json
