@@ -2,7 +2,7 @@
 
 An optional add-on for autonomous workspaces (`AUTONOMOUS_AGENTIC_WORKSPACE_TEMPLATE.md`, *Roles and orchestrated mode*). One orchestrator client plans, dispatches task cards, verifies and records. A cheaper worker model, running in a second client, implements one card per dispatch. This file gives the recommended pairing, the configuration shapes, the dispatch wrapper and the report format.
 
-**Status.** The building blocks were checked on 2026-10-16 (versions below). **The full loop is not yet verified.** Each workspace's first plan runs a dry run (section 8) and records the result. Update this file with what the dry run teaches.
+**Status.** The building blocks were checked on 2026-10-16 (versions below). **The full loop was verified on 2026-12-14** in ProjectUndead (Unreal Engine 5.9, OpenCode v2.5.1, `deepseek/deepseek-flash` = DeepSeek V4.1 Flash 1017): four tasks (C++ classes and specs, headless editor Python, functional tests, level dressing) each finished on the first attempt with a report matching the diff and a check that passed on the orchestrator's re-run, 27.7 minutes and $0.25 in all. The worker was no faster than the orchestrator by the clock; the gain is orchestrator usage. Its weak spot was tests that check less than they claim, caught in review. Each workspace's first plan still runs a dry run (section 8) and records the result. Update this file with what the dry run teaches.
 
 ## 1. The pairing and why
 
@@ -25,7 +25,7 @@ Verified building blocks (2026-10-16, Windows 11):
 
 ## 2. Worker agent definition (OpenCode)
 
-A project agent file `.opencode/agents/implementer.md`. The file name is the agent name. Frontmatter holds options, and the body is the agent's system prompt. Permission rules match parsed commands with `*` and `?` globs, and **the last matching rule wins**, so the catch-all comes first.
+A project agent file `.opencode/agents/implementer.md` (ProjectUndead names it `worker.md`). The file name is the agent name. Frontmatter holds options, and the body is the agent's system prompt. Permission rules match parsed commands with `*` and `?` globs, and **the last matching rule wins**, so the catch-all comes first.
 
 ```markdown
 ---
@@ -35,7 +35,9 @@ model: deepseek/deepseek-flash
 steps: 120
 permission:
   "*": allow
-  edit: allow
+  edit:
+    "*": allow
+    "docs/**": deny        # path patterns work (verified 2026-12-14)
   webfetch: allow
   bash:
     "*": allow
@@ -57,18 +59,18 @@ to the path given in the prompt, then stop. Do not edit docs/ROADMAP.md, docs/ME
 build logs; do not commit. If the card is ambiguous or blocked, stop and report status "blocked" with the question.
 ```
 
-Adjust `external_directory` to the engine and tool paths the project's workers must read. Keep MCP entries in the project's `opencode.json` (`UNREAL_MCP_BRIDGE.md`) so workers reach the same bridges as the orchestrator.
+Adjust `external_directory` to the engine and tool paths the project's workers must read, and the `edit` denies to the project's records. Keep MCP entries in the project's `opencode.json` (`UNREAL_MCP_BRIDGE.md`) so workers reach the same bridges as the orchestrator.
 
 ## 3. Dispatch wrapper
 
-`tools/agents/run-worker.ps1` (Windows PowerShell) gives the orchestrator one stable command, so that client permissions can allow exactly this script. It:
+`tools/agents/run-worker.ps1` (Windows PowerShell; ProjectUndead: `Tools/Run-Worker.ps1 -Plan <plan path> -Task T<n>`) gives the orchestrator one stable command, so that client permissions can allow exactly this script. It:
 
 1. Takes `-Plan NN -Task T<n> [-Attempt k] [-NotesFile path] [-TimeoutMin 45]`.
 2. Builds the prompt: role line, plan path and task ID, report path `.agents/reports/P<NN>-T<n>-a<k>.json`, and the notes from previous attempts.
-3. Runs `opencode run --agent implementer -m deepseek/deepseek-flash --auto --format json --title "P<NN>-T<n>-a<k>" "<prompt>"` from the repository root. It tees the JSON event stream to `.agents/runs/P<NN>-T<n>-a<k>.jsonl` and kills the process tree after the timeout.
+3. Runs `opencode run --agent implementer -m deepseek/deepseek-flash --auto --format json --title "P<NN>-T<n>-a<k>" "<prompt>"` from the repository root. It tees the JSON event stream to `.agents/runs/P<NN>-T<n>-a<k>.jsonl` and kills the process tree after the timeout. On Windows, start the native `opencode.exe` (next to the `opencode.cmd` shim, under `node_modules\@opencode\cli\bin\`) rather than the shim, so the timeout kill reaches the whole tree. Do not pass `--archived`: it hides the worker sessions from OpenCode's session list, where the user may want to watch them.
 4. Exits 0 when the report exists and parses, 2 when the report is missing (treated as failed), and 3 on timeout. It prints only a one-line summary to stdout: the orchestrator reads the report file, not the stream.
 
-`.agents/` is git-ignored. The orchestrator copies the evidence that matters into the plan's build log.
+`.agents/` is git-ignored. The orchestrator copies the evidence that matters into the plan's build log. Use `-NotesFile` both for findings from a failed attempt and for context the card leaves out that the worker would otherwise have to discover (a mesh's origin, which actors a script may touch).
 
 ## 4. Report format
 
@@ -125,7 +127,7 @@ The permission-rule syntax is client-version specific. Confirm the rules match d
 
 ## 7. Parallel workers (later, optional)
 
-Only for code-only cards with no shared files: `git worktree add ../wt-P<NN>-T<n>`, then run the wrapper with the worktree as the working directory. The orchestrator merges and verifies on the main tree. Editor-bound or binary-asset cards never run in parallel.
+An orchestrator and a worker cannot build the same Unreal module in one tree at once: each one's half-written files break the other's build. While a worker runs, the orchestrator drafts its next card outside the tree (a scratch folder) and moves it in after the worker's report is verified. Parallel workers only for code-only cards with no shared files: `git worktree add ../wt-P<NN>-T<n>`, then run the wrapper with the worktree as the working directory. The orchestrator merges and verifies on the main tree. Editor-bound or binary-asset cards never run in parallel.
 
 ## 8. Dry-run checklist (first plan of each workspace)
 
